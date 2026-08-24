@@ -1,0 +1,33 @@
+{
+  "uid": "rng-dashboard",
+  "title": "Random Number Generator",
+  "timezone": "browser",
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "type": "timeseries",
+      "title": "Zuletzt erzeugte Zufallszahl",
+      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
+      "targets": [
+        { "expr": "rng_last_value", "legendFormat": "value", "refId": "A" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Requests pro Sekunde",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 8 },
+      "targets": [
+        { "expr": "rate(rng_requests_total[1m])", "refId": "A" }
+      ]
+    },
+    {
+      "type": "stat",
+      "title": "Requests gesamt",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 8 },
+      "targets": [
+        { "expr": "rng_requests_total", "refId": "A" }
+      ]
+    }
+  ]
+}
