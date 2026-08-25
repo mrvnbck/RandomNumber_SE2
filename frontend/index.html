@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Random Number</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background: #f4f4f4;
+    }
+    button {
+      font-size: 1.2rem;
+      padding: 0.75rem 1.5rem;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 1.5rem;
+      font-size: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <button id="btn">Zufallszahl holen</button>
+  <div id="result"></div>
+
+  <script>
+    const btn = document.getElementById("btn");
+    const result = document.getElementById("result");
+
+    btn.addEventListener("click", async () => {
+      result.textContent = "...";
+      try {
+        const res = await fetch("/api/random");
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        result.textContent = data.value;
+      } catch (err) {
+        result.textContent = "Fehler: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
