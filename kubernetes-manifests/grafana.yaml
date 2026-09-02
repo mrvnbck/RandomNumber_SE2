@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: grafana
-          image: ghcr.io/cosi1110/rng-grafana:2.0.0
+          image: ghcr.io/ernter4/rng-grafana:1.0.0
           ports:
             - containerPort: 3000
           env:

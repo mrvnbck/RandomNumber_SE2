@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/cosi1110/rng-frontend:2.0.0
+          image: ghcr.io/ernter4/rng-frontend:1.0.0
           ports:
             - containerPort: 80
           readinessProbe:

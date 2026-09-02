@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: ghcr.io/cosi1110/rng-backend:2.0.0
+          image: ghcr.io/ernter4/rng-backend:1.0.0
           ports:
             - containerPort: 8000
           env:
